@@ -1,0 +1,31 @@
+name: Compilar Estúdio EXE
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Puxar o Código
+      uses: actions/checkout@v4
+
+    - name: Preparar o Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Instalar Bibliotecas do Estúdio
+      run: |
+        python -m pip install --upgrade pip
+        pip install customtkinter noisereduce librosa numpy scipy soundfile pyinstaller
+
+    - name: Transformar em EXE
+      run: |
+        pyinstaller --onefile --windowed estudio_master.py
+
+    - name: Disponibilizar o EXE para Download
+      uses: actions/upload-artifact@v4
+      with:
+        name: Estudio-Master-Luanda
+        path: dist/*.exe
